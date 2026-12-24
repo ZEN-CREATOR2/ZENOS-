@@ -1,11 +1,19 @@
 <h1>ZEN</h1>
 <img id=z src=1798121811308.jpg width=300>
-<p id=t>Hi Sam</p>
-<input id=i>
-<button onclick=go()>Send</button>
-<script>
+&lt;h1&gt;ZEN&lt;/h1&gt;
+&lt;img id=z src=1798121811308.jpg width=300&gt;
+&lt;p id=t&gt;Hi Sam, type wave&lt;/p&gt;
+&lt;input id=i&gt;
+&lt;button onclick=go()&gt;Send&lt;/button&gt;
+&lt;script&gt;
 function go(){
-z.src=i.value+'.jpg'
+let w=i.value.toLowerCase().trim()
+let m={hi:'Wave.jpg',hello:'Wave.jpg',wave:'Wave.jpg',boss:'Boss.jpg',clap:'Clap.jpg',dance:'Dance.jpg',dunno:'Dunno.jpg',idea:'Idea.jpg',jump:'Jump.jpg',listen:'Listen.jpg',love:'Love.jpg',read:'Read.jpg',sad:'Sad.jpg',sing:'Sing.jpg',sit:'Sit.jpg',sleep:'Sleep.jpg',talk:'Talk.jpg',thinking:'Thinking.jpg',think:'Thinking.jpg',wink:'Wink.jpg',work:'Work.jpg',wow:'Wow.jpg'}
+if(m[w]){z.src=m[w];t.innerText=w+'!'}
+else{t.innerText='Try wave, dance, love, sad, wow'}
+i.value=''
+}
+&lt;/script&gt;
 t.innerText='Hello Sam'
 }
 </script>
