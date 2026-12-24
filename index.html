@@ -1,19 +1,14 @@
 <h1>ZEN</h1>
 <img id=z src=1798121811308.jpg width=300>
-&lt;h1&gt;ZEN&lt;/h1&gt;
-&lt;img id=z src=1798121811308.jpg width=300&gt;
-&lt;p id=t&gt;Hi Sam, type wave&lt;/p&gt;
-&lt;input id=i&gt;
-&lt;button onclick=go()&gt;Send&lt;/button&gt;
-&lt;script&gt;
+<p id=t>Hi Sam, type Wave</p>
+<input id=i>
+<button onclick=go()>Send</button>
+<script>
 function go(){
-let w=i.value.toLowerCase().trim()
-let m={hi:'Wave.jpg',hello:'Wave.jpg',wave:'Wave.jpg',boss:'Boss.jpg',clap:'Clap.jpg',dance:'Dance.jpg',dunno:'Dunno.jpg',idea:'Idea.jpg',jump:'Jump.jpg',listen:'Listen.jpg',love:'Love.jpg',read:'Read.jpg',sad:'Sad.jpg',sing:'Sing.jpg',sit:'Sit.jpg',sleep:'Sleep.jpg',talk:'Talk.jpg',thinking:'Thinking.jpg',think:'Thinking.jpg',wink:'Wink.jpg',work:'Work.jpg',wow:'Wow.jpg'}
-if(m[w]){z.src=m[w];t.innerText=w+'!'}
-else{t.innerText='Try wave, dance, love, sad, wow'}
+let w=i.value.trim()
+w=w[0].toUpperCase()+w.slice(1).toLowerCase()
+z.src=w+'.jpg'
+t.innerText=w+'!'
 i.value=''
-}
-&lt;/script&gt;
-t.innerText='Hello Sam'
 }
 </script>
