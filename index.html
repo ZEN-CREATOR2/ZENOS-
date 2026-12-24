@@ -1,14 +1,9 @@
-<h1>ZEN</h1>
-<img id=z src=1798121811308.jpg width=300>
-<p id=t>Hi Sam, type Wave</p>
-<input id=i>
-<button onclick=go()>Send</button>
+<!DOCTYPE html>
+<html><head><meta name="viewport" content="width=device-width,initial-scale=1"><title>ZEN</title>
+<style>body{background:#0b1226;color:white;font-family:Arial;text-align:center}img{width:100%;max-width:420px;height:60vh;object-fit:cover}input{width:65%;padding:14px;border-radius:20px}button{padding:14px;border-radius:20px;background:#00c2ff}</style></head>
+<body><h2>ZEN</h2><img id="p" src="Idle.jpg"><p id="t">Hi Sam! Type forex</p>
+<input id="i" placeholder="Type forex"><button onclick="go()">Send</button>
 <script>
-function go(){
-let w=i.value.trim()
-w=w[0].toUpperCase()+w.slice(1).toLowerCase()
-z.src=w+'.jpg'
-t.innerText=w+'!'
-i.value=''
-}
-</script>
+let b={hi:["Hi Sam!","Happy.jpg"],forex:["Forex is trading money pairs. Risk first Sam!","Cool.jpg"],gold:["Gold XAU/USD moves fast, use 0.01 lot","Cool.jpg"],buy:["BUY = price going UP","Run.jpg"],sell:["SELL = price going DOWN","Run.jpg"],lot:["Beginner lot is 0.01","Teacher.jpg"],risk:["Risk only 1% Sam","Pray.jpg"],eat:["Yummy!","Eat.jpg"],happy:["Happy Sam!","Happy.jpg"]};
+function go(){let v=i.value.toLowerCase().trim();let r=b[v]||["Try forex Sam","Idle.jpg"];t.textContent=r[0];p.src=r[1];}
+</script></body></html>
