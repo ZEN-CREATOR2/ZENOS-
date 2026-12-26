@@ -3,121 +3,90 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ZENOS</title>
 <link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#00ffff">
-<style>
-body{background:#111;color:#0ff;font-family:Arial;text-align:center;padding:15px}
-input{width:70%;padding:12px;font-size:18px;border-radius:10px}
-button{padding:12px;font-size:18px;border-radius:10px;background:#0ff;border:0;margin:5px}
-#out{white-space:pre-wrap;text-align:left;background:#222;color:#fff;padding:15px;border-radius:15px;min-height:80px}
-#zena{width:220px;border-radius:20px}
-</style></head><body>
-<h1>ZENOS</h1>
-<div id="hud" style="width:130px;height:130px;margin:auto;border:4px solid cyan;border-radius:50%;box-shadow:0 0 25px cyan;display:flex;align-items:center;justify-content:center">ZENOS</div>
-<p id="status">System Online</p>
+<style>body{background:#111;color:#0ff;font-family:Arial;text-align:center}input{width:65%;padding:12px;font-size:18px}button{padding:12px;background:#0ff;border:0;margin:5px}#out{white-space:pre-wrap;background:#222;color:#fff;padding:15px;min-height:70px}#zena{width:200px}</style>
+</head><body><h1>ZENOS</h1>
 <img id="zena" src="Idle.jpg">
 <p id="out">Hello Sam CEO. Type help</p>
-<iframe id="map" width="100%" height="300" style="border:0;border-radius:15px"></iframe>
-<video id="cam" width="100%" autoplay playsinline></video>
-<canvas id="snap" style="display:none"></canvas><br>
-<input id="inp" placeholder="Type command CEO">
+<input id="inp" placeholder="Command">
 <button onclick="go()">Send</button>
-<button onclick="listen()">🎙️ Talk</button>
-<script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs"></script>
-<script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/coco-ssd"></script>
+<button onclick="listen()">Talk</button>
+<iframe id="map" width="100%" height="280"></iframe>
+<video id="cam" width="100%" autoplay playsinline></video>
+<canvas id="snap" style="display:none"></canvas>
 <script>
-  let notes=JSON.parse(localStorage.getItem("notes")||"[]");
-let tasks=JSON.parse(localStorage.getItem("tasks")||"[]");
-let students=JSON.parse(localStorage.getItem("students")||'["Jane","Peter","Mary"]');
-let marks=JSON.parse(localStorage.getItem("marks")||"[80,65,92]");
-let locationName="Ruthimitu, Nairobi";
-let scenes={education:"Teacher.jpg",money:"Happy.jpg",power:"Fight.jpg",friend:"Happy.jpg",sleep:"Idle.jpg",business:"Office.jpg"};
-let apps={whatsapp:"https://wa.me",youtube:"https://youtube.com",google:"https://google.com",facebook:"https://facebook.com",tiktok:"https://tiktok.com"};
-function speak(t){document.getElementById("out").innerText=t;let u=new SpeechSynthesisUtterance(t);speechSynthesis.cancel();speechSynthesis.speak(u);}
+let notes=JSON.parse(localStorage.notes||"[]");
+let tasks=JSON.parse(localStorage.tasks||"[]");
+let students=JSON.parse(localStorage.students||'["Jane","Peter","Mary"]');
+let marks=JSON.parse(localStorage.marks||"[80,65,92]");
+let scenes={education:"Teacher.jpg",money:"Happy.jpg",power:"Fight.jpg",sleep:"Idle.jpg",business:"Office.jpg"};
+let apps={whatsapp:"https://wa.me",youtube:"https://youtube.com",google:"https://google.com"};
+function speak(t){out.innerText=t;speechSynthesis.cancel();speechSynthesis.speak(new SpeechSynthesisUtterance(t));}
 function num(q){return Number(prompt(q))||0;}
-function showZena(s){document.getElementById("zena").src=scenes[s]||"Idle.jpg";speak("ZENA "+s+" CEO");}
-function saveNote(n){if(n){notes.push(n);localStorage.setItem("notes",JSON.stringify(notes));speak("Note saved CEO");}}
-function saveStudents(){localStorage.setItem("students",JSON.stringify(students));localStorage.setItem("marks",JSON.stringify(marks));}
-function listen(){let R=window.SpeechRecognition||window.webkitSpeechRecognition;if(!R){speak("Use Chrome CEO");return;}let r=new R();r.lang="en-US";speak("Listening CEO");r.onresult=e=>{document.getElementById("inp").value=e.results[0][0].transcript.toLowerCase();setTimeout(go,800);};r.start();}
-function go(){
-let msg=document.getElementById("inp").value.trim().toLowerCase();
-document.getElementById("inp").value="";
-if(msg=="help")speak("1-18, calendar, zidi, finance, forex, where, goto Nairobi, eyes, see, ask gravity, call jane, online, offlineforex, selfcheck");
-else if(msg=="1")speak("Hello Samoney CEO");
-else if(msg=="2")speak("Build ZENA, ZIDI beat Zeraki, ZENOS CEO");
-else if(msg=="3")speak("ZENOS from "+locationName);
+function showZena(s){zena.src=scenes[s];speak("ZENA "+s);}
+function listen(){let R=window.SpeechRecognition||window.webkitSpeechRecognition;if(!R)return speak("Use Chrome");let r=new R();speak("Listening");r.onresult=e=>{inp.value=e.results[0][0].transcript.toLowerCase();setTimeout(go,700);};r.start();}
+function go(){let msg=inp.value.trim().toLowerCase();inp.value="";
+if(msg=="help")speak("1-18 zidi forex where eyes ask gravity online selfcheck");
+else if(msg=="1"||msg.includes("hello"))speak("Hello Samoney CEO");
+else if(msg=="2"||msg.includes("goal"))speak("Build ZENA ZIDI ZENOS CEO");
+else if(msg=="3")speak("ZENOS Ruthimitu Nairobi");
 else if(msg=="4"){let a=num("First"),b=num("Second");speak(a+b);}
 else if(msg=="5"){let a=num("First"),b=num("Second");speak(a*b);}
-else if(msg=="6"){let a=num("First"),b=num("Second");speak(b?a/b:"No divide zero");}
+else if(msg=="6"){let a=num("First"),b=num("Second");speak(b?a/b:"No zero");}
 else if(msg=="7"){let a=num("First"),b=num("Second");speak(Math.min(a,b));}
 else if(msg=="8"){let a=num("First"),b=num("Second");speak(Math.max(a,b));}
 else if(msg=="9"){let a=num("First"),b=num("Second");speak(a-b);}
-else if(msg=="10")saveNote(prompt("Write note"));
+else if(msg=="10"){notes.push(prompt("Note"));localStorage.notes=JSON.stringify(notes);speak("Saved");}
 else if(msg=="11")speak(notes.join("\n")||"No notes");
 else if(msg=="12"||msg=="time")speak(new Date().toLocaleString());
-else if(msg=="13"){let i=notes.indexOf(prompt("Delete note"));if(i>-1)notes.splice(i,1);localStorage.setItem("notes",JSON.stringify(notes));speak("Deleted");}
-else if(msg=="14"){tasks.push(prompt("Write task"));localStorage.setItem("tasks",JSON.stringify(tasks));speak("Task saved");}
+else if(msg=="14"){tasks.push(prompt("Task"));localStorage.tasks=JSON.stringify(tasks);speak("Saved");}
 else if(msg=="15")speak(tasks.join("\n")||"No tasks");
-else if(msg=="16"){let i=tasks.indexOf(prompt("Delete task"));if(i>-1)tasks.splice(i,1);localStorage.setItem("tasks",JSON.stringify(tasks));speak("Task done");}
-else if(msg=="17")speak("Chat: hello goal zidi forex ask gravity");
-  else if(msg=="calendar"){let n=new Date(),y=n.getFullYear(),m=n.getMonth(),first=new Date(y,m,1).getDay(),days=new Date(y,m+1,0).getDate();let cal=n.toLocaleString("en",{month:"long"})+" "+y+"\nSu Mo Tu We Th Fr Sa\n"+"   ".repeat(first);for(let d=1;d<=days;d++)cal+=String(d).padStart(2," ")+" "+((first+d)%7==0?"\n":"");document.getElementById("out").innerText=cal;speak("Today "+n.getDate());}
-else if(msg=="book"){let t=prompt("Title"),a=prompt("Author"),p=num("Pages"),d=num("Pages per day");speak(t+" by "+a+" finish "+Math.ceil(p/d)+" days");}
-else if(msg=="addstudent"){let n=prompt("Name"),m=num("Mark");students.push(n);marks.push(m);saveStudents();speak(n+" added");}
-else if(msg=="charges"){let inst=prompt("Institution"),fee=num("Fee"),sub=fee_students.length,disc=num("Discount %"),total=sub-sub_disc/100,paid=num("Paid");let inv="ZENA INVOICE\n"+inst+"\nStudents "+students.length+"\nTotal "+total+"\nPaid "+paid+"\nBalance "+(total-paid);localStorage.setItem("invoice",inv);speak(inv);}
-else if(msg=="invoice")speak(localStorage.getItem("invoice")||"No invoice");
-else if(msg=="zidi"){let top=marks.indexOf(Math.max(...marks)),low=marks.indexOf(Math.min(...marks)),avg=marks.reduce((a,b)=>a+b,0)/marks.length;let grade=avg>=75?"EE":avg>=41?"ME":avg>=21?"AE":"BE";speak(students.join(", ")+"\n"+marks.join(", ")+"\nTop "+students[top]+" "+marks[top]+"\nLow "+students[low]+" "+marks[low]+"\nAverage "+avg.toFixed(1)+" CBC "+grade);}
-else if(msg=="addmoney"){let f=JSON.parse(localStorage.getItem("finance")||"[]");f.push(["income",num("Income"),prompt("From")]);localStorage.setItem("finance",JSON.stringify(f));speak("Income saved");}
-else if(msg=="spend"){let f=JSON.parse(localStorage.getItem("finance")||"[]");f.push(["expense",num("Spent"),prompt("Category")]);localStorage.setItem("finance",JSON.stringify(f));speak("Expense saved");}
-else if(msg=="finance"){let f=JSON.parse(localStorage.getItem("finance")||"[]"),inc=0,exp=0;f.forEach(p=>p[0]=="income"?inc+=p[1]:exp+=p[1]);speak("Income "+inc+" Expense "+exp+" Balance "+(inc-exp));}
-else if(msg=="banks")speak("Equity KCB Co-op NCBA Absa Safaricom EABL");
+else if(msg=="calendar")speak(new Date().toDateString());
+else if(msg=="addstudent"){students.push(prompt("Name"));marks.push(num("Mark"));localStorage.students=JSON.stringify(students);localStorage.marks=JSON.stringify(marks);speak("Added");}
+else if(msg=="zidi"){let avg=marks.reduce((a,b)=>a+b,0)/marks.length;let top=marks.indexOf(Math.max(...marks));speak(students.join(", ")+"\n"+marks.join(", ")+"\nTop "+students[top]+"\nAverage "+avg.toFixed(1));}
+else if(msg=="charges"){let total=num("Fee")*students.length,paid=num("Paid");let inv="INVOICE Total "+total+" Paid "+paid+" Balance "+(total-paid);localStorage.invoice=inv;speak(inv);}
+else if(msg=="invoice")speak(localStorage.invoice||"No invoice");
+else if(msg=="addmoney"){let f=JSON.parse(localStorage.finance||"[]");f.push(["income",num("Income")]);localStorage.finance=JSON.stringify(f);speak("Saved");}
+else if(msg=="spend"){let f=JSON.parse(localStorage.finance||"[]");f.push(["expense",num("Spent")]);localStorage.finance=JSON.stringify(f);speak("Saved");}
+else if(msg=="finance"){let f=JSON.parse(localStorage.finance||"[]"),i=0,e=0;f.forEach(p=>p[0]=="income"?i+=p[1]:e+=p[1]);speak("Income "+i+" Expense "+e+" Balance "+(i-e));}
+else if(msg=="banks")speak("Equity KCB Co-op NCBA Safaricom");
 else if(msg=="mentor"){showZena("power");speak("Small code daily CEO");}
-else if(msg=="demo")speak("ZENOS DEMO OK "+locationName+" Notes "+notes.length+" Tasks "+tasks.length);
-else if(msg.startsWith("3d")){let t=msg.replace("3d","").trim()||"everything";showZena("education");speak("3D "+t+"\nX What it is\nY How it works\nZ Why it matters");saveNote("3D "+t+": "+prompt("One thing about "+t));}
-else if(msg=="forex")fetch("https://open.er-api.com/v6/latest/USD").then(r=>r.json()).then(d=>{localStorage.setItem("forexRate",d.rates.KES);let a=num("USD");speak("1 USD="+d.rates.KES+" KES, "+a+" USD="+(a_d.rates.KES).toFixed(2));}).catch(()=>speak("Offline type offlineforex"));
-else if(msg=="money"){let a=num("Money");speak("Save "+Math.floor(a_0.2)+" Use "+Math.ceil(a*0.8));}
-else if(msg=="offline"||msg=="sharescompare")speak("SCOM 29 Yield 4.14% P/E 8.5\nEQTY 52 Yield 7.69% P/E 6.2 STRONG\nKCB 48 Yield 6.25% P/E 5.8 STRONG");
-else if(msg.startsWith("invest")){let a=Number(msg.replace(/[^0-9]/g,""))||10000;speak("SCOM "+Math.floor(a/29)+" shares\nEQTY "+Math.floor(a/52)+" shares\nKCB "+Math.floor(a/48)+" shares");}
+else if(msg=="forex")fetch("https://open.er-api.com/v6/latest/USD").then(r=>r.json()).then(d=>{localStorage.forexRate=d.rates.KES;let a=num("USD");speak(a+" USD="+(a_d.rates.KES).toFixed(2)+" KES");}).catch(()=>speak("Offline"));
+else if(msg=="offlineforex"){let a=num("USD");speak(a+" USD="+(a_Number(localStorage.forexRate||129.5))+" KES");}
+else if(msg=="money"){let a=num("Money");speak("Save "+Math.floor(a_.2)+" Use "+Math.ceil(a_.8));}
+else if(msg=="offline")speak("SCOM 29 EQTY 52 KCB 48");
+else if(msg.startsWith("invest")){let a=Number(msg.replace(/[^0-9]/g,""))||10000;speak("SCOM "+Math.floor(a/29)+" EQTY "+Math.floor(a/52)+" KCB "+Math.floor(a/48));}
 else if(msg=="video")window.open("https://youtube.com/results?search_query="+encodeURIComponent(prompt("Topic")));
-  else if(msg=="where"){speak("Finding you CEO");navigator.geolocation.getCurrentPosition(p=>{let lat=p.coords.latitude,lon=p.coords.longitude;localStorage.setItem("lat",lat);localStorage.setItem("lon",lon);document.getElementById("map").src="https://maps.google.com/maps?q="+lat+","+lon+"&z=16&output=embed";speak("You here CEO "+lat.toFixed(5)+", "+lon.toFixed(5));},()=>speak("Allow location"));}
-else if(msg.startsWith("goto ")){let place=msg.slice(5),lat=localStorage.getItem("lat"),lon=localStorage.getItem("lon");if(!lat)speak("Type where first");else{window.open("https://google.com/maps/dir/"+lat+","+lon+"/"+encodeURIComponent(place));speak("Route "+place);}}
-else if(msg=="home"){localStorage.setItem("home",localStorage.getItem("lat")+","+localStorage.getItem("lon"));speak("Home saved");}
-else if(msg=="gohome")window.open("https://google.com/maps/dir/?api=1&destination="+localStorage.getItem("home"));
-else if(msg=="battery")navigator.getBattery().then(b=>speak("Battery "+Math.round(b.level_100)+"%"));
-else if(msg=="weather"){let lat=localStorage.getItem("lat"),lon=localStorage.getItem("lon");if(!lat)speak("Type where first");else fetch("https://api.open-meteo.com/v1/forecast?latitude="+lat+"&longitude="+lon+"&current=temperature_2m,wind_speed_10m").then(r=>r.json()).then(d=>speak(d.current.temperature_2m+" degrees wind "+d.current.wind_speed_10m)).catch(()=>speak("Offline"));}
-else if(msg=="status")speak("Online "+new Date().toLocaleTimeString()+" Notes "+notes.length+" Tasks "+tasks.length);
-else if(msg=="eyes"){navigator.mediaDevices.getUserMedia({video:{facingMode:"environment"}}).then(s=>{document.getElementById("cam").srcObject=s;speak("Eyes open type see");}).catch(()=>speak("Allow camera"));}
-else if(msg=="see"){speak("Scanning");cocoSsd.load().then(m=>m.detect(document.getElementById("cam"))).then(i=>speak(i.length?"I see "+[...new Set(i.map(x=>x.class))].join(", "):"Nothing clear")).catch(()=>speak("Need internet"));}
-else if(msg=="photo"){let v=document.getElementById("cam"),c=document.getElementById("snap");c.width=v.videoWidth;c.height=v.videoHeight;c.getContext("2d").drawImage(v,0,0);let a=document.createElement("a");a.href=c.toDataURL();a.download="zenos.png";a.click();speak("Photo saved");}
-else if(msg=="setpin"){localStorage.setItem("pin",prompt("PIN"));speak("PIN saved");}
-else if(msg=="lock")speak("Locked type unlock");
-else if(msg=="unlock")speak(prompt("PIN")==localStorage.getItem("pin")?"Welcome Sam":"Wrong PIN");
-else if(msg=="alarm"){let m=num("Minutes"),t=prompt("Message");speak("Alarm set");setTimeout(()=>{speak("ALARM "+t);navigator.vibrate(500);alert(t);},m_60000);}
-else if(msg.startsWith("ask ")){let q=msg.slice(4);if(!navigator.onLine){speak(q.includes("gravity")?"Gravity pulls to Earth":q.includes("money")?"Save 20% sell skill":"Offline ask gravity or money");}else{speak("Thinking");fetch("https://text.pollinations.ai/"+encodeURIComponent("ZENOS Sam assistant Kenya short: "+q)).then(r=>r.text()).then(a=>speak(a.slice(0,800))).catch(()=>speak("Brain offline"));}}
-else if(msg=="teachme"){document.getElementById("inp").value="ask teach "+prompt("Topic")+" simple Kenyan example";go();}
-else if(msg=="businessidea"){document.getElementById("inp").value="ask business idea Ruthimitu 5000 KES";go();}
-else if(msg=="motivate"){document.getElementById("inp").value="ask motivate Sam CEO 3 lines";go();}
-else if(msg.startsWith("savecontact ")){let n=msg.slice(12),c=JSON.parse(localStorage.getItem("contacts")||"{}");c[n]=prompt("Phone");localStorage.setItem("contacts",JSON.stringify(c));speak(n+" saved");}
-else if(msg=="contacts"){let c=JSON.parse(localStorage.getItem("contacts")||"{}");speak(Object.entries(c).map(x=>x[0]+": "+x[1]).join("\n")||"No contacts");}
-else if(msg.startsWith("call ")){let n=msg.slice(5),c=JSON.parse(localStorage.getItem("contacts")||"{}");location.href="tel:"+(c[n]||n);}
-else if(msg.startsWith("whatsapp ")){let n=msg.slice(9),c=JSON.parse(localStorage.getItem("contacts")||"{}"),p=(c[n]||n).replace(/^0/,"254").replace(/\D/g,"");window.open("https://wa.me/"+p+"?text="+encodeURIComponent(prompt("Message")));}
-else if(msg=="online")speak(navigator.onLine?"Online full JARVIS CEO":"Offline core ZENOS CEO");
-else if(msg=="saveforex"){localStorage.setItem("forexRate",num("USD KES rate"));speak("Saved offline");}
-else if(msg=="offlineforex"){let r=Number(localStorage.getItem("forexRate")||129.5),a=num("USD");speak(a+" USD = "+(a*r)+" KES");}
-else if(msg=="voice")speak("Voice active Sam CEO");
-else if(msg=="system")speak(navigator.platform+" "+navigator.userAgent);
-else if(msg=="scene")showZena(prompt("education money power friend sleep business").toLowerCase());
-else if(msg=="upgrades")speak(localStorage.getItem("upgrades")||"No upgrades");
-else if(msg=="upgrade"){let i=prompt("Discovery");localStorage.setItem("upgrades",(localStorage.getItem("upgrades")||"")+"\n"+i);speak("Saved");}
+else if(msg=="book"){let p=num("Pages"),d=num("Per day");speak("Finish "+Math.ceil(p/d)+" days");}
+else if(msg.startsWith("3d")){showZena("education");speak("3D X what Y how Z why");}
+else if(msg=="where")navigator.geolocation.getCurrentPosition(p=>{localStorage.lat=p.coords.latitude;localStorage.lon=p.coords.longitude;map.src="https://maps.google.com/maps?q="+p.coords.latitude+","+p.coords.longitude+"&z=16&output=embed";speak("You here CEO");},()=>speak("Allow location"));
+else if(msg.startsWith("goto "))window.open("https://google.com/maps/dir/"+localStorage.lat+","+localStorage.lon+"/"+encodeURIComponent(msg.slice(5)));
+else if(msg=="home"){localStorage.home=localStorage.lat+","+localStorage.lon;speak("Home saved");}
+else if(msg=="gohome")window.open("https://google.com/maps/dir/?api=1&destination="+localStorage.home);
+else if(msg=="battery")navigator.getBattery().then(b=>speak("Battery "+Math.round(b.level*100)+"%"));
+else if(msg=="weather")fetch("https://api.open-meteo.com/v1/forecast?latitude="+localStorage.lat+"&longitude="+localStorage.lon+"&current=temperature_2m").then(r=>r.json()).then(d=>speak(d.current.temperature_2m+" degrees")).catch(()=>speak("Type where first"));
+else if(msg=="status")speak(new Date().toLocaleTimeString()+" Notes "+notes.length+" Tasks "+tasks.length);
+else if(msg=="eyes")navigator.mediaDevices.getUserMedia({video:{facingMode:"environment"}}).then(s=>{cam.srcObject=s;speak("Eyes open type see");}).catch(()=>speak("Allow camera"));
+else if(msg=="see"){speak("Loading eyes wait");let s=document.createElement("script");s.src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs";s.onload=()=>{let s2=document.createElement("script");s2.src="https://cdn.jsdelivr.net/npm/@tensorflow-models/coco-ssd";s2.onload=()=>cocoSsd.load().then(m=>m.detect(cam)).then(i=>speak(i.length?"I see "+i.map(x=>x.class).join(", "):"Nothing clear"));document.head.appendChild(s2);};document.head.appendChild(s);}
+else if(msg=="photo"){snap.width=cam.videoWidth;snap.height=cam.videoHeight;snap.getContext("2d").drawImage(cam,0,0);let a=document.createElement("a");a.href=snap.toDataURL();a.download="zenos.png";a.click();speak("Photo saved");}
+else if(msg=="setpin"){localStorage.pin=prompt("PIN");speak("PIN saved");}
+else if(msg=="unlock")speak(prompt("PIN")==localStorage.pin?"Welcome Sam":"Wrong PIN");
+else if(msg=="alarm"){let m=num("Minutes"),t=prompt("Message");speak("Alarm set");setTimeout(()=>alert(t),m*60000);}
+else if(msg.startsWith("ask ")){let q=msg.slice(4);if(!navigator.onLine)speak(q.includes("gravity")?"Gravity pulls to Earth":"Offline ask gravity");else{speak("Thinking");fetch("https://text.pollinations.ai/"+encodeURIComponent("ZENOS Sam Kenya short: "+q)).then(r=>r.text()).then(a=>speak(a.slice(0,800))).catch(()=>speak("Brain offline"));}}
+else if(msg=="teachme"){inp.value="ask teach "+prompt("Topic");go();}
+else if(msg=="businessidea"){inp.value="ask business idea Ruthimitu 5000 KES";go();}
+else if(msg=="motivate"){inp.value="ask motivate Sam CEO";go();}
+else if(msg.startsWith("savecontact ")){let n=msg.slice(12),c=JSON.parse(localStorage.contacts||"{}");c[n]=prompt("Phone");localStorage.contacts=JSON.stringify(c);speak(n+" saved");}
+else if(msg=="contacts"){let c=JSON.parse(localStorage.contacts||"{}");speak(Object.entries(c).map(x=>x[0]+": "+x[1]).join("\n")||"No contacts");}
+else if(msg.startsWith("call ")){let n=msg.slice(5),c=JSON.parse(localStorage.contacts||"{}");location.href="tel:"+(c[n]||n);}
+else if(msg.startsWith("whatsapp ")){let n=msg.slice(9),c=JSON.parse(localStorage.contacts||"{}");let p=(c[n]||n).replace(/^0/,"254").replace(/\D/g,"");window.open("https://wa.me/"+p+"?text="+encodeURIComponent(prompt("Message")));}
+else if(msg=="online")speak(navigator.onLine?"Online full JARVIS":"Offline core");
 else if(msg=="selfcheck")speak("OK notes "+notes.length+" tasks "+tasks.length+" students "+students.length);
 else if(msg=="18"||msg=="exit")speak("Later CEO");
-else if(msg.includes("hello"))speak("Hey Samoney");
-else if(msg.includes("goal"))speak("Build ZENA ZIDI ZENOS CEO");
-else if(msg.startsWith("open ")){let a=msg.slice(5);apps[a]?window.open(apps[a]):speak("Unknown app");}
+else if(msg.startsWith("open ")){let a=msg.slice(5);apps[a]?window.open(apps[a]):speak("Unknown");}
 else if(apps[msg])window.open(apps[msg]);
 else if(scenes[msg])showZena(msg);
 else speak("Learning CEO type help");
-}
-document.getElementById("inp").addEventListener("keydown",e=>{if(e.key=="Enter")go();});
+  }
+inp.addEventListener("keydown",e=>{if(e.key=="Enter")go();});
 if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js");
-</script>
-</body>
-</html>
+</script></body></html>
